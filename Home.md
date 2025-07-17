@@ -10,9 +10,12 @@ SUM(CASE WHEN TO_VARCHAR(R."DocDate", 'MM-yyyy') = '08-2025' THEN RCT2."SumAppli
 SUM(CASE WHEN TO_VARCHAR(R."DocDate", 'MM-yyyy') = '09-2025' THEN RCT2."SumApplied" ELSE 0 END) AS "Sep-25",
 SUM(CASE WHEN TO_VARCHAR(R."DocDate", 'MM-yyyy') = '10-2025' THEN RCT2."SumApplied" ELSE 0 END) AS "Oct-25",
 SUM(CASE WHEN TO_VARCHAR(R."DocDate", 'MM-yyyy') = '11-2025' THEN RCT2."SumApplied" ELSE 0 END) AS "Nov-25",
-SUM(CASE WHEN TO_VARCHAR(R."DocDate", 'MM-yyyy') = '12-2025' THEN RCT2."SumApplied" ELSE 0 END) AS "Dec-25"
+SUM(CASE WHEN TO_VARCHAR(R."DocDate", 'MM-yyyy') = '12-2025' THEN RCT2."SumApplied" ELSE 0 END) AS "Dec-25",
+SUM(CASE WHEN TO_VARCHAR(R."DocDate", 'MM-yyyy') = '01-2026' THEN RCT2."SumApplied" ELSE 0 END) AS "Jan-26",
+SUM(CASE WHEN TO_VARCHAR(R."DocDate", 'MM-yyyy') = '02-2026' THEN RCT2."SumApplied" ELSE 0 END) AS "Feb-26",
+SUM(CASE WHEN TO_VARCHAR(R."DocDate", 'MM-yyyy') = '03-2026' THEN RCT2."SumApplied" ELSE 0 END) AS "Mar-26"
 FROM 
- ORCT R
+ORCT R
  INNER JOIN RCT2 ON R."DocEntry" = RCT2."DocNum"
  INNER JOIN OINV I ON RCT2."DocEntry" = I."DocEntry"
  INNER JOIN OCRD C ON R."CardCode" = C."CardCode"
